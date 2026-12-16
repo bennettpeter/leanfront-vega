@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     videoCardContainer: {
         height: 120,
         width: 180,
-        margin: 10,
+        margin: 5,
         borderWidth: 1,
         borderColor: 'white',
         borderRadius: 5,

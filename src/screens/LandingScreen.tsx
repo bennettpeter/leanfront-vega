@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
-import Header from "../components/Header";
-import VideoCard from "../components/VideoCard";
-import { GetRecordedListRequest, ScheduleOrProgram } from "../data/program.interface";
+import { ScheduleOrProgram } from "../data/program.interface";
 import { FlatList, StyleSheet } from "react-native";
 import { Text } from "react-native";
 import { TVFocusGuideView } from "@amazon-devices/react-native-kepler";
+import { Header, VideoCard } from "../components";
 
 const url = "http://framework.lan:6544/Dvr/GetRecordedList";
 
 
-const LandingScreen = () => {
+const LandingScreen = ({navigation}: any) => {
     const [defaultVideos, setDefaultVideos] = useState<ScheduleOrProgram[]>();
     const [cookingVideos, setCookingVideos] = useState<ScheduleOrProgram[]>();
 
@@ -46,10 +45,11 @@ const LandingScreen = () => {
                     data={defaultVideos}
                     renderItem={({ item }) => (
                         <VideoCard
+                            key={item.Recording.RecordedId.toString()}
                             title={item.Title}
                             imgURL={"http://framework.lan:6544/Content/GetPreviewImage?RecordedId=" + item.Recording.RecordedId}
                             description={item.SubTitle}
-                            PressFunction={() => console.log("Video pressed")}
+                            PressFunction={() => navigation.navigate("VideoDetail", { video: item })}
                         />
                     )}
                     keyExtractor={(item) => item.Recording.RecordedId.toString()}
@@ -68,7 +68,7 @@ const LandingScreen = () => {
                             title={item.Title}
                             imgURL={"http://framework.lan:6544/Content/GetPreviewImage?RecordedId=" + item.Recording.RecordedId}
                             description={item.SubTitle}
-                            PressFunction={() => console.log("Video pressed")}
+                            PressFunction={() => navigation.navigate("VideoDetail", { video: item })}
                         />
                     )}
                     keyExtractor={(item) => item.Recording.RecordedId.toString()}
