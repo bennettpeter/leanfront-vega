@@ -2,8 +2,11 @@
 *.swp
 .idea
 .DS_Store
-.vscode
 .tmp
+
+.vscode/*
+
+!.vscode/launch.json
 
 dist
 build
